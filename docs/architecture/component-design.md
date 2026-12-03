@@ -372,7 +372,7 @@ Examples:
 
 Background jobs must maintain persistent execution state and provide sufficient information for monitoring and recovery.
 
-The specific technology will be selected during technology evaluation.
+The MVP uses a PostgreSQL-backed job/outbox table with a separate worker process; see `decisions/ADR-003-background-processing.md`.
 
 ## 8. Component Testing Strategy
 

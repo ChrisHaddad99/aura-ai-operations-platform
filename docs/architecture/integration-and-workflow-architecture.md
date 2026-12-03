@@ -193,9 +193,9 @@ Operators need to identify queued, running, delayed, failed, exhausted, and need
 | WF-005 | External side effects are dispatched from durable outbound operations using idempotency and reconciliation controls. | Accepted |
 | WF-006 | n8n is supporting automation and cannot authorize actions or own business state. | Accepted |
 | WF-007 | Long-running integration and workflow work runs asynchronously and supports bounded retries and recovery. | Accepted |
-| WF-008 | Concrete worker/job technology and deployment topology are deferred to technology evaluation and ADRs. | Open — TASK 12 |
+| WF-008 | Use a PostgreSQL-backed job/outbox table with a separate worker process for the MVP. | Accepted — ADR-003 |
 
-The architecture deliberately selects behavior and boundaries without prematurely selecting a queue product. TASK 12 should compare viable job execution options against durability, operational simplicity, retry visibility, deployment constraints, and the MVP timeline, then record the choice in an ADR.
+The queue implementation and its operational limits are defined in [ADR-003](decisions/ADR-003-background-processing.md). The design keeps a broker migration possible if measured throughput or operational requirements justify one.
 
 ## 13. Acceptance Criteria for This Architecture Deliverable
 

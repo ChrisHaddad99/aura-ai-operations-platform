@@ -34,7 +34,7 @@ AURA's data architecture follows these principles:
 
 ### 3.1 Primary Database
 
-**Proposed technology: PostgreSQL**
+**Selected technology: PostgreSQL** (see [ADR-002](decisions/ADR-002-data-platform.md))
 
 PostgreSQL will serve as the primary database for AURA.
 
@@ -56,7 +56,7 @@ PostgreSQL is selected because it provides relational data management, transacti
 
 ### 3.2 Vector Storage
 
-**Proposed technology: pgvector**
+**Selected technology: pgvector** (see [ADR-002](decisions/ADR-002-data-platform.md))
 
 The pgvector extension will support vector storage and similarity searches for AURA's Retrieval-Augmented Generation (RAG) functionality.
 
@@ -68,7 +68,7 @@ This avoids introducing a separate vector database during the initial MVP.
 
 Database schema changes will be managed through version-controlled migrations.
 
-**Proposed technology: Alembic**
+**Selected technology: Alembic** (see [ADR-002](decisions/ADR-002-data-platform.md))
 
 Migrations will allow the database schema to evolve consistently across development, testing and deployment environments.
 
@@ -410,18 +410,18 @@ These are target values that must be validated through backup and recovery testi
 
 | ID | Decision | Status |
 |---|---|---|
-| DATA-001 | PostgreSQL is the primary business database. | Proposed |
-| DATA-002 | pgvector handles vector storage and similarity search. | Proposed |
-| DATA-003 | JSONB stores flexible AI and integration metadata. | Proposed |
-| DATA-004 | Binary files are stored outside PostgreSQL. | Proposed |
-| DATA-005 | UUIDs are used for primary identifiers. | Proposed |
-| DATA-006 | Timestamps are stored in UTC. | Proposed |
-| DATA-007 | PostgreSQL is the source of truth for business state. | Proposed |
-| DATA-008 | Database schema changes are managed through migrations. | Proposed |
-| DATA-009 | Important business events are auditable. | Proposed |
-| DATA-010 | Database and file storage are both included in backups. | Proposed |
+| DATA-001 | PostgreSQL is the primary business database. | Accepted — ADR-002 |
+| DATA-002 | pgvector handles vector storage and similarity search. | Accepted — ADR-002 |
+| DATA-003 | JSONB stores flexible AI and integration metadata. | Accepted |
+| DATA-004 | Binary files are stored outside PostgreSQL. | Accepted — ADR-002 |
+| DATA-005 | UUIDs are used for primary identifiers. | Accepted |
+| DATA-006 | Timestamps are stored in UTC. | Accepted |
+| DATA-007 | PostgreSQL is the source of truth for business state. | Accepted — ADR-002 |
+| DATA-008 | Database schema changes are managed through migrations. | Accepted — ADR-002 |
+| DATA-009 | Important business events are auditable. | Accepted |
+| DATA-010 | Database and file storage are both included in backups. | Accepted |
 
-These decisions will be confirmed as part of technology selection and implementation planning.
+The technology choices are recorded in the architecture decision records under `docs/architecture/decisions/`. Implementation-specific versions and deployment configuration will be pinned in the relevant environment and infrastructure tasks.
 
 ## 13. Scope and Future Considerations
 

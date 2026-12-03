@@ -60,15 +60,15 @@ A milestone is considered `DONE` when all its required tasks and deliverables ar
 | TASK 09 | Design Database Architecture | DONE |
 | TASK 10 | Define AI and Agent Architecture | DONE |
 | TASK 11 | Define Integration and Workflow Architecture | DONE |
-| TASK 12 | Evaluate and Document Technology Choices (ADRs) | NOT STARTED |
+| TASK 12 | Evaluate and Document Technology Choices (ADRs) | DONE |
 | TASK 13 | Define Security and Human Approval Architecture | NOT STARTED |
 
 **Deliverables:**
 - System Architecture Document
 - Integration and Workflow Architecture
+- Technology Decision Records (ADRs)
 - Architecture Diagrams
 - Database Design
-- Technology Decision Records (ADRs)
 - Security Architecture
 
 **Milestone Status:** NOT STARTED

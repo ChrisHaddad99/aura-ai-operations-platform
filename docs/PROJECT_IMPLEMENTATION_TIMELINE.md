@@ -45,11 +45,13 @@ Dates are planning targets and may be adjusted based on actual progress.
 | Task | Target Date | Expected Deliverable |
 |---|---|---|
 | Complete M01 — Requirements | Nov 23 | Requirements documentation completed |
-| TASK 07 — Define System Architecture | Nov 24 | System architecture document |
-| TASK 08 — Define Application Components | Nov 25 | Component design document |
-| TASK 09 — Define Data Architecture | Nov 26 | Data architecture document |
-| TASK 10 — Select Technology Stack | Nov 27 | Technology selection document |
-| TASK 11–13 — Complete Architecture Documentation | Nov 28–29 | Remaining architecture deliverables |
+| TASK 07 — Identify System Components and Responsibilities | Nov 24 | Component design document |
+| TASK 08 — Design High-Level System Architecture | Nov 25 | System architecture document |
+| TASK 09 — Design Database Architecture | Nov 26 | Data architecture document |
+| TASK 10 — Define AI and Agent Architecture | Nov 27 | AI and agent architecture document |
+| TASK 11 — Define Integration and Workflow Architecture | Nov 28 | Integration and workflow architecture document |
+| TASK 12 — Evaluate and Document Technology Choices (ADRs) | Nov 29 | Technology decision records |
+| TASK 13 — Define Security and Human Approval Architecture | Nov 29 | Security and human approval architecture document |
 
 **Milestone M1:** Requirements and architecture baseline completed.
 

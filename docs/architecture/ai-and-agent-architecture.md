@@ -347,7 +347,7 @@ The system should record:
 - Error information.
 - Relevant request and workflow identifiers.
 
-**Proposed observability technology: Langfuse**
+**Selected observability technology: Langfuse** (see [ADR-004](decisions/ADR-004-ai-platform-and-observability.md))
 
 Langfuse will be used to support AI tracing, monitoring and evaluation.
 
@@ -402,7 +402,7 @@ Instructions contained in customer messages or retrieved documents must not over
 | AI-009 | Centralize authorization and risk evaluation in AURA. | Accepted |
 | AI-010 | Require human approval for high-risk actions. | Accepted |
 | AI-011 | Validate AI outputs before business execution. | Accepted |
-| AI-012 | Use Langfuse for AI observability and evaluation. | Proposed |
+| AI-012 | Use Langfuse for AI observability and evaluation. | Accepted |
 
 ## 14. Scope and Future Considerations
 
