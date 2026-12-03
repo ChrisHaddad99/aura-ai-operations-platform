@@ -268,7 +268,7 @@ The initial architecture will separate:
 - Background job execution.
 - Persistent workflow state.
 
-The exact queue and worker technology will be selected during TASK 10.
+The exact queue and worker technology will be selected during TASK 12 technology evaluation and documented in an ADR. The integration and workflow behavior is defined in `integration-and-workflow-architecture.md` (TASK 11).
 
 Background jobs must support appropriate retry behavior, failure reporting, and idempotency.
 
