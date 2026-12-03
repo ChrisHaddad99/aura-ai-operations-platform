@@ -334,6 +334,8 @@ Integration failures must not silently corrupt business state.
 
 Security must be enforced across all architectural layers.
 
+Detailed identity, role, action-risk, and approval controls are defined in `security-and-human-approval-architecture.md` (TASK 13).
+
 Key principles:
 
 - Authentication for protected application functions.
