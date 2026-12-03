@@ -7,6 +7,7 @@
 
 **Related documents:**
 - `docs/architecture/system-architecture.md`
+- `docs/architecture/security-and-human-approval-architecture.md`
 - `docs/requirements/functional-requirements.md`
 - `docs/requirements/use-cases-and-user-stories.md`
 

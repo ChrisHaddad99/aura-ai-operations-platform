@@ -18,7 +18,7 @@ These records capture the initial MVP technology decisions and their tradeoffs. 
 
 ## Decision boundaries
 
-- Authentication mechanisms, roles, approval policy, and sensitive-action safeguards are defined by TASK 13.
+- Authentication mechanisms, roles, approval policy, and sensitive-action safeguards are defined in the [Security and Human Approval Architecture](../security-and-human-approval-architecture.md); implementation remains in TASKS 18, 26, and 50–55.
 - Dependency versions, Python minor version, image tags, and secret-delivery configuration are pinned during environment and implementation tasks against the supported versions available then.
 - Queue throughput, provider quotas, and production availability targets must be revisited if the MVP's measured needs exceed a single PostgreSQL-backed worker deployment.
 
