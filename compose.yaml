@@ -49,6 +49,13 @@ services:
       - aura_files:/app/storage
     environment:
       PYTHONUNBUFFERED: "1"
+      AURA_ENV: ${AURA_ENV:-development}
+      AURA_LOG_LEVEL: ${AURA_LOG_LEVEL:-INFO}
+      AURA_DB_HOST: db
+      AURA_DB_PORT: "5432"
+      AURA_DB_NAME: ${AURA_DB_NAME:?Set AURA_DB_NAME}
+      AURA_DB_USER: ${AURA_DB_USER:?Set AURA_DB_USER}
+      AURA_DB_PASSWORD: ${AURA_DB_PASSWORD:?Set AURA_DB_PASSWORD}
 
   worker:
     image: aura-api:local
@@ -74,6 +81,13 @@ services:
       - aura_files:/app/storage
     environment:
       PYTHONUNBUFFERED: "1"
+      AURA_ENV: ${AURA_ENV:-development}
+      AURA_LOG_LEVEL: ${AURA_LOG_LEVEL:-INFO}
+      AURA_DB_HOST: db
+      AURA_DB_PORT: "5432"
+      AURA_DB_NAME: ${AURA_DB_NAME:?Set AURA_DB_NAME}
+      AURA_DB_USER: ${AURA_DB_USER:?Set AURA_DB_USER}
+      AURA_DB_PASSWORD: ${AURA_DB_PASSWORD:?Set AURA_DB_PASSWORD}
 
 volumes:
   aura_files:

@@ -31,7 +31,7 @@ The image starts `aura.main:app`, which is introduced in Task 21. The worker ser
 - The `db` service uses `pgvector/pgvector:0.8.7-pg18-bookworm`, persists data in the `aura_postgres_data` named volume, and is health-checked before API/worker startup.
 - PostgreSQL has no published host port; other Compose services reach it at `db:5432` on the private Compose network.
 - `compose.dev.yaml` overrides the API command to enable Uvicorn reload and mounts the source tree read-only for local development.
-- Database credentials are required as `AURA_DB_NAME`, `AURA_DB_USER`, and `AURA_DB_PASSWORD`. Task 18 adds the checked-in variable template and settings flow. The full Compose stack becomes runnable after the application entry point exists.
+- Database credentials are required as `AURA_DB_NAME`, `AURA_DB_USER`, and `AURA_DB_PASSWORD`; copy `.env.example` to `.env` and set a unique password. Compose passes the database connection components and runtime environment to the API and worker.
 - Production-specific host/proxy settings and operational runbooks are finalized in Task 19.
 
 No database port is published to the host by this task. Secrets are not placed in either Compose file.
@@ -41,9 +41,7 @@ No database port is published to the host by this task. Secrets are not placed i
 From the repository root, with Docker Engine and the Compose plugin installed:
 
 ```shell
-export AURA_DB_NAME=aura
-export AURA_DB_USER=aura
-export AURA_DB_PASSWORD=local-development-only
+# Create .env from the tracked placeholder template first (see environment-and-secrets.md)
 
 # Validate the Compose model
 docker compose -f compose.yaml -f compose.dev.yaml config
@@ -77,7 +75,7 @@ Use the development override on Windows and Linux. Staging uses the base file wi
 - A container health check will be added when the application health endpoint is implemented (Tasks 21 and 61).
 - `docker/postgres/init/01-enable-pgvector.sql` enables the extension when PostgreSQL initializes a new data directory. Existing databases can enable it once with `CREATE EXTENSION IF NOT EXISTS vector;`.
 - The initialization script runs only when `aura_postgres_data` is empty. Restarting containers keeps the data; removing the volume deletes the local database.
-- Task 18 will define the normal local environment file and application connection settings.
+- Task 21 adds typed application settings and database connection handling.
 - Resource limits, reverse-proxy integration, deployment-specific environment values, and server operations are defined in Task 19.
 - CI image building is configured in Task 20.
 

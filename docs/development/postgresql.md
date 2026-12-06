@@ -10,12 +10,9 @@ AURA uses `pgvector/pgvector:0.8.7-pg18-bookworm`. This versioned image tag sele
 
 ## Local startup
 
-Docker Compose requires `AURA_DB_NAME`, `AURA_DB_USER`, and `AURA_DB_PASSWORD`. Until Task 18 adds the local environment template, set local-only values in the shell before running Compose:
+Docker Compose requires `AURA_DB_NAME`, `AURA_DB_USER`, and `AURA_DB_PASSWORD`. Copy `.env.example` to `.env`, replace the placeholder password with a unique local value, and then start the database:
 
 ```shell
-export AURA_DB_NAME=aura
-export AURA_DB_USER=aura
-export AURA_DB_PASSWORD=local-development-only
 docker compose up -d db
 ```
 

@@ -133,7 +133,7 @@ Hold Jinja2 templates and static files for the same-origin dashboard selected in
 |---|---|---|
 | `pyproject.toml`, `uv.lock`, `.python-version` | Python project metadata, dependency groups, reproducible lock, selected interpreter | TASK 15 |
 | `alembic.ini`, `alembic/` | Database migration configuration and revisions | TASK 17 / TASK 22 |
-| `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.dev.yaml`, `docker/` | Application image, PostgreSQL/pgvector and app Compose services, initialization assets | TASKS 16–17 |
+| `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.dev.yaml`, `docker/` | Application image, PostgreSQL/pgvector and app Compose services, initialization assets | TASKS 16–18 |
 | `.env.example` | Document required environment variable names and safe example values; never real secrets | TASK 18 |
 | `.github/workflows/ci.yml` | Automated formatting/lint, tests, and build checks | TASK 20 |
 | `scripts/` | Repeatable developer and operator commands not appropriate as application modules | Added as needed |
