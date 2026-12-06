@@ -80,7 +80,7 @@ A milestone is considered `DONE` when all its required tasks and deliverables ar
 
 | Task | Description | Status |
 |---|---|---|
-| TASK 14 | Define Repository Structure | NOT STARTED |
+| TASK 14 | Define Repository Structure | DONE |
 | TASK 15 | Configure Python Development Environment | NOT STARTED |
 | TASK 16 | Configure Docker and Docker Compose | NOT STARTED |
 | TASK 17 | Set Up PostgreSQL and pgvector | NOT STARTED |
@@ -89,6 +89,7 @@ A milestone is considered `DONE` when all its required tasks and deliverables ar
 | TASK 20 | Set Up GitHub Actions CI Pipeline | NOT STARTED |
 
 **Deliverables:**
+- Repository Structure Definition
 - Development Environment
 - Docker Configuration
 - Database Infrastructure

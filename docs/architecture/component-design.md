@@ -268,57 +268,9 @@ Responsibilities:
 
 Infrastructure implementations should satisfy interfaces required by application modules.
 
-## 4. Proposed Project Structure
+## 4. Repository and Application Structure
 
-The following Python package structure is the initial implementation target:
-
-```text
-aura/
-│
-├── app/
-│   ├── main.py
-│   │
-│   ├── api/
-│   │   ├── routes/
-│   │   ├── schemas/
-│   │   └── dependencies.py
-│   │
-│   ├── core/
-│   │   ├── config.py
-│   │   ├── security.py
-│   │   ├── logging.py
-│   │   └── exceptions.py
-│   │
-│   ├── modules/
-│   │   ├── customers/
-│   │   ├── requests/
-│   │   ├── tickets/
-│   │   ├── tasks/
-│   │   ├── approvals/
-│   │   ├── workflows/
-│   │   ├── ai/
-│   │   ├── knowledge/
-│   │   ├── communications/
-│   │   └── integrations/
-│   │
-│   └── infrastructure/
-│       ├── database/
-│       ├── jobs/
-│       ├── storage/
-│       └── observability/
-│
-├── alembic/
-├── docker/
-├── scripts/
-├── tests/
-├── docs/
-├── .env.example
-├── Dockerfile
-├── docker-compose.yml
-└── pyproject.toml
-```
-
-The structure may evolve during implementation, provided the architectural boundaries remain clear.
+The repository-level implementation target, package responsibilities, and evolution rules are defined in [`docs/development/repository-structure.md`](../development/repository-structure.md) (M03 — TASK 14). The Python application uses a `src/aura/` package layout. This component design remains authoritative for module responsibilities and dependency boundaries; the Task 14 document maps those boundaries to repository paths.
 
 ## 5. Module Dependency Rules
 
