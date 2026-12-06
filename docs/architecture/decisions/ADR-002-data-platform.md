@@ -15,7 +15,7 @@ AURA stores relational business records, workflow and audit state, flexible AI/i
 - Use SQLAlchemy 2.x as the Python persistence/ORM layer, Psycopg 3 as the PostgreSQL driver, and Alembic for schema migrations.
 - Use PostgreSQL transactions and constraints for business integrity, uniqueness/idempotency, workflow state, and durable operation records.
 - Keep binary documents outside database rows in persistent file storage for the MVP; persist their metadata and references in PostgreSQL.
-- Select a supported PostgreSQL major and compatible pgvector image in Task 17, then pin the image rather than using a floating tag.
+- Use PostgreSQL 18 with pgvector 0.8.7 from the versioned `pgvector/pgvector:0.8.7-pg18-bookworm` image. PostgreSQL 18 is supported through November 2030; update this image deliberately and review database upgrade compatibility.
 
 ## Alternatives considered
 

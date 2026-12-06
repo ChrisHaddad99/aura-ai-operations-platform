@@ -5,7 +5,7 @@
 **Version:** 1.0  
 **Status:** Initial Implementation Baseline  
 **Roadmap:** M03 — Development Environment and Infrastructure  
-**Task:** TASK 16 — Configure Docker and Docker Compose
+**Tasks:** TASK 16 — Configure Docker and Docker Compose; TASK 17 — Set Up PostgreSQL and pgvector
 
 **Related documents:**
 - `docs/development/repository-structure.md`
@@ -28,8 +28,10 @@ The image starts `aura.main:app`, which is introduced in Task 21. The worker ser
 ## 2. Compose Files
 
 - `compose.yaml` defines the production-like API service, the optional worker service, loopback-only host port binding, read-only container filesystem, a named file-storage volume, and basic container hardening.
+- The `db` service uses `pgvector/pgvector:0.8.7-pg18-bookworm`, persists data in the `aura_postgres_data` named volume, and is health-checked before API/worker startup.
+- PostgreSQL has no published host port; other Compose services reach it at `db:5432` on the private Compose network.
 - `compose.dev.yaml` overrides the API command to enable Uvicorn reload and mounts the source tree read-only for local development.
-- PostgreSQL/pgvector is added in Task 17. Runtime environment variables and secrets are defined in Task 18. The Compose stack becomes runnable after those dependencies and the application entry point exist.
+- Database credentials are required as `AURA_DB_NAME`, `AURA_DB_USER`, and `AURA_DB_PASSWORD`. Task 18 adds the checked-in variable template and settings flow. The full Compose stack becomes runnable after the application entry point exists.
 - Production-specific host/proxy settings and operational runbooks are finalized in Task 19.
 
 No database port is published to the host by this task. Secrets are not placed in either Compose file.
@@ -39,13 +41,22 @@ No database port is published to the host by this task. Secrets are not placed i
 From the repository root, with Docker Engine and the Compose plugin installed:
 
 ```shell
+export AURA_DB_NAME=aura
+export AURA_DB_USER=aura
+export AURA_DB_PASSWORD=local-development-only
+
 # Validate the Compose model
 docker compose -f compose.yaml -f compose.dev.yaml config
+
+# Start and inspect PostgreSQL
+docker compose up -d db
+docker compose exec db psql -U "$AURA_DB_USER" -d "$AURA_DB_NAME" -c 'SELECT version();'
+docker compose exec db psql -U "$AURA_DB_USER" -d "$AURA_DB_NAME" -c "SELECT extversion FROM pg_extension WHERE extname = 'vector';"
 
 # Build the application image
 docker compose build api
 
-# Start the local development stack after Tasks 17, 18, and 21 provide its dependencies
+# Start the local development stack after Task 21 provides the application entry point
 docker compose -f compose.yaml -f compose.dev.yaml up --build
 
 # Start the worker too, after its entry point is implemented
@@ -64,11 +75,14 @@ Use the development override on Windows and Linux. Staging uses the base file wi
 
 - Compose restarts containers after process failure, but does not provide high availability. Database backup/recovery is handled separately.
 - A container health check will be added when the application health endpoint is implemented (Tasks 21 and 61).
-- Database service version, extension image, health dependency, credentials, and data volume are added with PostgreSQL setup in Task 17 and secrets configuration in Task 18.
+- `docker/postgres/init/01-enable-pgvector.sql` enables the extension when PostgreSQL initializes a new data directory. Existing databases can enable it once with `CREATE EXTENSION IF NOT EXISTS vector;`.
+- The initialization script runs only when `aura_postgres_data` is empty. Restarting containers keeps the data; removing the volume deletes the local database.
+- Task 18 will define the normal local environment file and application connection settings.
 - Resource limits, reverse-proxy integration, deployment-specific environment values, and server operations are defined in Task 19.
 - CI image building is configured in Task 20.
 
 ---
 
-**Deliverable:** Docker and Docker Compose Configuration  
-**Roadmap Task:** M03 — TASK 16
+**Deliverable:** Docker, Compose, and PostgreSQL/pgvector Configuration
+
+**Roadmap Tasks:** M03 — TASKS 16–17

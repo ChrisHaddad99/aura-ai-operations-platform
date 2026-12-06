@@ -1,11 +1,32 @@
 name: aura
 
 services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${AURA_DB_NAME:?Set AURA_DB_NAME}
+      POSTGRES_USER: ${AURA_DB_USER:?Set AURA_DB_USER}
+      POSTGRES_PASSWORD: ${AURA_DB_PASSWORD:?Set AURA_DB_PASSWORD}
+    volumes:
+      # PostgreSQL 18 stores its data below this directory (versioned PGDATA).
+      - aura_postgres_data:/var/lib/postgresql
+      - ./docker/postgres/init/01-enable-pgvector.sql:/docker-entrypoint-initdb.d/01-enable-pgvector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   api:
     build:
       context: .
       target: runtime
     image: aura-api:local
+    depends_on:
+      db:
+        condition: service_healthy
     init: true
     command:
       - uvicorn
@@ -31,6 +52,9 @@ services:
 
   worker:
     image: aura-api:local
+    depends_on:
+      db:
+        condition: service_healthy
     profiles:
       - worker
     init: true
@@ -53,3 +77,4 @@ services:
 
 volumes:
   aura_files:
+  aura_postgres_data:
