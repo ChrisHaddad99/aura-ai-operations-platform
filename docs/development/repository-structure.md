@@ -52,7 +52,7 @@ aura-ai-operations-platform/
 ├── scripts/                       # Repeatable local/admin commands
 ├── src/
 │   └── aura/
-│       ├── __init__.py
+│       ├── __init__.py            # TASK 15 package metadata
 │       ├── main.py                # FastAPI app construction
 │       ├── api/
 │       │   ├── dependencies.py
