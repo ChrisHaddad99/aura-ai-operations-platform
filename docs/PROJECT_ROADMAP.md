@@ -96,7 +96,7 @@ A milestone is considered `DONE` when all its required tasks and deliverables ar
 - Database Infrastructure
 - CI Pipeline
 
-**Milestone Status:** NOT STARTED
+**Milestone Status:** DONE
 
 ---
 
