@@ -1,0 +1,55 @@
+name: aura
+
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: aura-api:local
+    init: true
+    command:
+      - uvicorn
+      - aura.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    ports:
+      - "127.0.0.1:${AURA_HTTP_PORT:-8000}:8000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - aura_files:/app/storage
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+  worker:
+    image: aura-api:local
+    profiles:
+      - worker
+    init: true
+    command:
+      - python
+      - -m
+      - aura.worker
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - aura_files:/app/storage
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+volumes:
+  aura_files:

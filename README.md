@@ -11,3 +11,5 @@ uv sync
 ```
 
 See [the Python development environment guide](docs/development/python-environment.md) for Windows/Linux setup, dependency management, and tool commands. The FastAPI application entry point is added in Task 21.
+
+See [the Docker and Compose guide](docs/development/docker.md) for container build and local stack commands. The Compose stack depends on the database and application entry point added by later tasks.
