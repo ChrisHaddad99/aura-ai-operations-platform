@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-build:
+    name: Python quality and Docker build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.13
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install Python
+        run: uv python install 3.13
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Check lint
+        run: uv run ruff check .
+
+      - name: Check formatting
+        run: uv run ruff format --check .
+
+      - name: Run tests when test files exist
+        shell: bash
+        run: |
+          if uv run python - <<'PY'
+          from pathlib import Path
+
+          test_root = Path("tests")
+          has_tests = test_root.exists() and any(
+              path.is_file()
+              and (path.name.startswith("test_") or path.name.endswith("_test.py"))
+              for path in test_root.rglob("*.py")
+          )
+          raise SystemExit(0 if has_tests else 1)
+          PY
+          then
+            uv run pytest
+          else
+            echo "::notice::No Python test files exist yet; pytest will run when test files are added."
+          fi
+
+      - name: Build runtime image
+        run: docker build --pull --tag aura-api:ci --target runtime .

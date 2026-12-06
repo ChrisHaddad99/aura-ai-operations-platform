@@ -1,0 +1,94 @@
+name: aura
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${AURA_DB_NAME:?Set AURA_DB_NAME}
+      POSTGRES_USER: ${AURA_DB_USER:?Set AURA_DB_USER}
+      POSTGRES_PASSWORD: ${AURA_DB_PASSWORD:?Set AURA_DB_PASSWORD}
+    volumes:
+      # PostgreSQL 18 stores its data below this directory (versioned PGDATA).
+      - aura_postgres_data:/var/lib/postgresql
+      - ./docker/postgres/init/01-enable-pgvector.sql:/docker-entrypoint-initdb.d/01-enable-pgvector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      target: runtime
+    image: aura-api:local
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    command:
+      - uvicorn
+      - aura.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    ports:
+      - "127.0.0.1:${AURA_HTTP_PORT:-8000}:8000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - aura_files:/app/storage
+    environment:
+      PYTHONUNBUFFERED: "1"
+      AURA_ENV: ${AURA_ENV:-development}
+      AURA_LOG_LEVEL: ${AURA_LOG_LEVEL:-INFO}
+      AURA_DB_HOST: db
+      AURA_DB_PORT: "5432"
+      AURA_DB_NAME: ${AURA_DB_NAME:?Set AURA_DB_NAME}
+      AURA_DB_USER: ${AURA_DB_USER:?Set AURA_DB_USER}
+      AURA_DB_PASSWORD: ${AURA_DB_PASSWORD:?Set AURA_DB_PASSWORD}
+
+  worker:
+    image: aura-api:local
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles:
+      - worker
+    init: true
+    command:
+      - python
+      - -m
+      - aura.worker
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - aura_files:/app/storage
+    environment:
+      PYTHONUNBUFFERED: "1"
+      AURA_ENV: ${AURA_ENV:-development}
+      AURA_LOG_LEVEL: ${AURA_LOG_LEVEL:-INFO}
+      AURA_DB_HOST: db
+      AURA_DB_PORT: "5432"
+      AURA_DB_NAME: ${AURA_DB_NAME:?Set AURA_DB_NAME}
+      AURA_DB_USER: ${AURA_DB_USER:?Set AURA_DB_USER}
+      AURA_DB_PASSWORD: ${AURA_DB_PASSWORD:?Set AURA_DB_PASSWORD}
+
+volumes:
+  aura_files:
+  aura_postgres_data:
