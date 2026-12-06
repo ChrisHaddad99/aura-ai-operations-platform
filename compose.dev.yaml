@@ -1,5 +1,7 @@
 services:
   api:
+    environment:
+      AURA_ENV: development
     command:
       - uvicorn
       - aura.main:app
@@ -12,5 +14,7 @@ services:
       - ./src:/app/src:ro
 
   worker:
+    environment:
+      AURA_ENV: development
     volumes:
       - ./src:/app/src:ro

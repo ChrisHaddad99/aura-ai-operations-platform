@@ -1,0 +1,16 @@
+services:
+  db:
+    cpus: ${AURA_DB_CPUS:-2.0}
+    mem_limit: ${AURA_DB_MEMORY_LIMIT:-2g}
+
+  api:
+    environment:
+      AURA_ENV: staging
+    cpus: ${AURA_API_CPUS:-1.0}
+    mem_limit: ${AURA_API_MEMORY_LIMIT:-1g}
+
+  worker:
+    environment:
+      AURA_ENV: staging
+    cpus: ${AURA_WORKER_CPUS:-0.5}
+    mem_limit: ${AURA_WORKER_MEMORY_LIMIT:-512m}

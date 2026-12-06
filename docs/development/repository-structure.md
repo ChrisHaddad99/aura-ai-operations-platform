@@ -96,6 +96,7 @@ aura-ai-operations-platform/
 ├── alembic.ini
 ├── compose.yaml                    # TASK 16
 ├── compose.dev.yaml                # TASK 16 local source-mount override
+├── compose.staging.yaml            # TASK 19 staging resource/environment override
 ├── pyproject.toml                  # TASK 15
 ├── uv.lock                         # TASK 15; committed
 └── .python-version                 # TASK 15; selected supported version
@@ -133,7 +134,7 @@ Hold Jinja2 templates and static files for the same-origin dashboard selected in
 |---|---|---|
 | `pyproject.toml`, `uv.lock`, `.python-version` | Python project metadata, dependency groups, reproducible lock, selected interpreter | TASK 15 |
 | `alembic.ini`, `alembic/` | Database migration configuration and revisions | TASK 17 / TASK 22 |
-| `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.dev.yaml`, `docker/` | Application image, PostgreSQL/pgvector and app Compose services, initialization assets | TASKS 16–18 |
+| `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.dev.yaml`, `compose.staging.yaml`, `docker/` | Application image, PostgreSQL/pgvector and app Compose services, environment overrides, initialization assets | TASKS 16–19 |
 | `.env.example` | Document required environment variable names and safe example values; never real secrets | TASK 18 |
 | `.github/workflows/ci.yml` | Automated formatting/lint, tests, and build checks | TASK 20 |
 | `scripts/` | Repeatable developer and operator commands not appropriate as application modules | Added as needed |
