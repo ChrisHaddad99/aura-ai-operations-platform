@@ -86,7 +86,7 @@ A milestone is considered `DONE` when all its required tasks and deliverables ar
 | TASK 17 | Set Up PostgreSQL and pgvector | DONE |
 | TASK 18 | Configure Environment Variables and Secrets Management | DONE |
 | TASK 19 | Configure Development and Staging Environments | DONE |
-| TASK 20 | Set Up GitHub Actions CI Pipeline | NOT STARTED |
+| TASK 20 | Set Up GitHub Actions CI Pipeline | DONE |
 
 **Deliverables:**
 - Repository Structure Definition

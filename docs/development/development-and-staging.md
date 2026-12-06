@@ -26,7 +26,7 @@ The API source is mounted read-only and Uvicorn reload is enabled. The API binds
 ## Staging host setup
 
 1. Install Docker Engine and the Docker Compose plugin on the Linux host. Restrict Docker-daemon access to trusted operators.
-2. Check out the intended release on the host. Build the application image there until Task 20 provides the CI image workflow.
+2. Check out the intended release on the host and build the application image there. CI verifies the same Docker build, but does not publish an image.
 3. Create a staging-only environment file outside the repository, such as `/etc/aura/staging.env`. Set `AURA_ENV=staging`, the required database values, and any resource overrides that match the host. Set owner and permissions so only the deployment operator can read it (for example, `root` with mode `0600`).
 4. Start the stack under a distinct Compose project name so its containers and volumes do not collide with another AURA deployment:
 

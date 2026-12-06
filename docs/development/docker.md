@@ -77,7 +77,7 @@ Use the development override on Windows and Linux. Staging uses `compose.staging
 - The initialization script runs only when `aura_postgres_data` is empty. Restarting containers keeps the data; removing the volume deletes the local database.
 - Task 21 adds typed application settings and database connection handling.
 - Host reverse-proxy, staging deployment, and initial resource-limit guidance are defined in Task 19.
-- CI image building is configured in Task 20.
+- CI quality checks and a runtime image build are configured in Task 20; image publishing is not yet configured.
 
 ---
 
