@@ -39,11 +39,15 @@ class TicketTask(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """An operational action associated with a ticket."""
 
     __tablename__ = "tasks"
-    __table_args__ = (Index("ix_tasks_ticket_id_status", "ticket_id", "status"),)
+    __table_args__ = (
+        Index("ix_tasks_ticket_id_status", "ticket_id", "status"),
+        UniqueConstraint("idempotency_key", name="uq_tasks_idempotency_key"),
+    )
 
     ticket_id: Mapped[UUID] = mapped_column(
         ForeignKey("tickets.id", ondelete="RESTRICT"), nullable=False
     )
+    idempotency_key: Mapped[str | None] = mapped_column(String(512))
     description: Mapped[str] = mapped_column(Text, nullable=False)
     status: Mapped[str] = mapped_column(String(32), nullable=False, server_default="pending")
     assignee: Mapped[str | None] = mapped_column(String(320))

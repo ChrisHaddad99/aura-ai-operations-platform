@@ -44,7 +44,8 @@ aura-ai-operations-platform/
 │   ├── script.py.mako              # TASK 22 migration template
 │   └── versions/                   # Reviewed schema migrations
 │       ├── 20261208_0001_initial_schema.py # TASK 22 initial schema
-│       └── 20261208_0002_unique_customer_email.py # TASK 23 email identity
+│       ├── 20261208_0002_unique_customer_email.py # TASK 23 email identity
+│       └── 20261208_0003_task_idempotency.py # TASK 24 task deduplication
 ├── docs/
 │   ├── architecture/
 │   ├── development/               # Environment and contributor guides
@@ -69,14 +70,16 @@ aura-ai-operations-platform/
 │       │       └── v1/            # Versioned JSON API and webhooks
 │       │           ├── __init__.py
 │       │           ├── router.py
-│       │           └── customers.py # TASK 23 customer endpoints
+│       │           ├── customers.py # TASK 23 customer endpoints
+│       │           ├── requests.py  # TASK 24 request endpoints
+│       │           └── tickets.py   # TASK 24 ticket and task endpoints
 │       ├── core/
 │       │   ├── __init__.py
 │       │   └── config.py          # TASK 21 typed environment settings
 │       ├── modules/
 │       │   ├── customers/          # TASK 23 customer schemas and service
-│       │   ├── requests/
-│       │   ├── tickets/
+│       │   ├── requests/             # TASK 24 request service and schemas
+│       │   ├── tickets/              # TASK 24 ticket and task service and schemas
 │       │   ├── tasks/
 │       │   ├── approvals/
 │       │   ├── workflows/
