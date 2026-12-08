@@ -71,7 +71,7 @@ These are starting caps, not capacity guarantees. Review memory pressure, CPU sa
 
 ## Application readiness
 
-The Compose environments are configured before the application entry points are implemented. The API (`aura.main:app`) and worker (`aura.worker`) become startable in later application tasks. Until then, validate the Compose model with the checked-in placeholder template; do not treat successful Compose validation as a running application.
+The API entry point (`aura.main:app`) and its process liveness endpoint are available. The worker entry point (`aura.worker`) is added with the worker implementation. Database connectivity and dependency readiness are implemented with the database session layer in Task 22.
 
 ---
 

@@ -44,7 +44,13 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-The application entry point will be created in Task 21. Once it exists, run the FastAPI development server through `uv run` using that entry point. The test layout is reserved by Task 14; pytest checks become runnable as test files are added in Tasks 56–58.
+The FastAPI application entry point is `aura.main:app`. After creating `.env` as described in the environment and secrets guide, run the development server with:
+
+```shell
+uv run uvicorn aura.main:app --reload
+```
+
+The test layout is reserved by Task 14; pytest checks become runnable as test files are added in Tasks 56–58.
 
 ### Optional shell activation
 

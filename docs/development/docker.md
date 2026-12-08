@@ -5,7 +5,7 @@
 **Version:** 1.0  
 **Status:** Initial Implementation Baseline  
 **Roadmap:** M03 — Development Environment and Infrastructure  
-**Tasks:** TASK 16 — Configure Docker and Docker Compose; TASK 17 — Set Up PostgreSQL and pgvector; TASK 19 — Configure Development and Staging Environments
+**Tasks:** TASK 16 — Configure Docker and Docker Compose; TASK 17 — Set Up PostgreSQL and pgvector; TASK 19 — Configure Development and Staging Environments; TASK 21 — Implement FastAPI Application Structure
 
 **Related documents:**
 - `docs/development/repository-structure.md`
@@ -23,7 +23,7 @@
 - `.dockerignore` excludes local environments, credentials, source-control metadata, tests, and documentation from the build context.
 - The runtime filesystem is read-only in Compose. Temporary writes use `/tmp`; persistent user files use the `aura_files` named volume mounted at `/app/storage`.
 
-The image starts `aura.main:app`, which is introduced in Task 21. The worker service is behind the Compose `worker` profile; its `aura.worker` entry point is introduced with worker implementation. Task 16 configures the container runtime, not those application entry points.
+The image starts `aura.main:app`, introduced in Task 21. The worker service is behind the Compose `worker` profile; its `aura.worker` entry point is added with the worker implementation.
 
 ## 2. Compose Files
 
@@ -54,7 +54,7 @@ docker compose --env-file .env -f compose.yaml -f compose.dev.yaml exec db sh -c
 # Build the application image
 docker compose --env-file .env -f compose.yaml -f compose.dev.yaml build api
 
-# Start the local development stack after Task 21 provides the application entry point
+# Start the local development API and database
 docker compose --env-file .env -f compose.yaml -f compose.dev.yaml up --build
 
 # Start the worker too, after its entry point is implemented
@@ -72,10 +72,10 @@ Use the development override on Windows and Linux. Staging uses `compose.staging
 ## 4. Operations and Deferred Configuration
 
 - Compose restarts containers after process failure, but does not provide high availability. Database backup/recovery is handled separately.
-- A container health check will be added when the application health endpoint is implemented (Tasks 21 and 61).
+- The API health check calls `/health`, which reports process liveness only. Database readiness and dependency health are added with the database session layer and later operational monitoring.
 - `docker/postgres/init/01-enable-pgvector.sql` enables the extension when PostgreSQL initializes a new data directory. Existing databases can enable it once with `CREATE EXTENSION IF NOT EXISTS vector;`.
 - The initialization script runs only when `aura_postgres_data` is empty. Restarting containers keeps the data; removing the volume deletes the local database.
-- Task 21 adds typed application settings and database connection handling.
+- Task 21 adds typed application settings; Task 22 adds database connection handling.
 - Host reverse-proxy, staging deployment, and initial resource-limit guidance are defined in Task 19.
 - CI quality checks and a runtime image build are configured in Task 20; image publishing is not yet configured.
 
@@ -83,4 +83,4 @@ Use the development override on Windows and Linux. Staging uses `compose.staging
 
 **Deliverable:** Docker, Compose, and PostgreSQL/pgvector Configuration
 
-**Roadmap Tasks:** M03 — TASKS 16–17 and 19
+**Roadmap Tasks:** M03 — TASKS 16–17 and 19; M04 — TASK 21

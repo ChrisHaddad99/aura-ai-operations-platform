@@ -55,13 +55,20 @@ aura-ai-operations-platform/
 ├── src/
 │   └── aura/
 │       ├── __init__.py            # TASK 15 package metadata
-│       ├── main.py                # FastAPI app construction
+│       ├── main.py                # TASK 21 FastAPI app factory and ASGI entry point
 │       ├── api/
-│       │   ├── dependencies.py
+│       │   ├── __init__.py
+│       │   ├── router.py          # API router aggregation
 │       │   └── routes/
-│       │       ├── v1/            # Versioned JSON API and webhooks
-│       │       └── dashboard.py   # Same-origin dashboard endpoints
-│       ├── core/                  # Settings, security primitives, logging, errors
+│       │       ├── __init__.py
+│       │       ├── health.py      # Process liveness endpoint
+│       │       ├── dashboard.py   # Same-origin dashboard endpoints (later task)
+│       │       └── v1/            # Versioned JSON API and webhooks
+│       │           ├── __init__.py
+│       │           └── router.py
+│       ├── core/
+│       │   ├── __init__.py
+│       │   └── config.py          # TASK 21 typed environment settings
 │       ├── modules/
 │       │   ├── customers/
 │       │   ├── requests/
