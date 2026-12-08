@@ -43,7 +43,8 @@ aura-ai-operations-platform/
 │   ├── env.py                      # TASK 22 Alembic metadata/configuration
 │   ├── script.py.mako              # TASK 22 migration template
 │   └── versions/                   # Reviewed schema migrations
-│       └── 20261208_0001_initial_schema.py # TASK 22 initial schema
+│       ├── 20261208_0001_initial_schema.py # TASK 22 initial schema
+│       └── 20261208_0002_unique_customer_email.py # TASK 23 email identity
 ├── docs/
 │   ├── architecture/
 │   ├── development/               # Environment and contributor guides
@@ -67,12 +68,13 @@ aura-ai-operations-platform/
 │       │       ├── dashboard.py   # Same-origin dashboard endpoints (later task)
 │       │       └── v1/            # Versioned JSON API and webhooks
 │       │           ├── __init__.py
-│       │           └── router.py
+│       │           ├── router.py
+│       │           └── customers.py # TASK 23 customer endpoints
 │       ├── core/
 │       │   ├── __init__.py
 │       │   └── config.py          # TASK 21 typed environment settings
 │       ├── modules/
-│       │   ├── customers/
+│       │   ├── customers/          # TASK 23 customer schemas and service
 │       │   ├── requests/
 │       │   ├── tickets/
 │       │   ├── tasks/

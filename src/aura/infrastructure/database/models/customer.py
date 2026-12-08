@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import Index, String, text
+from sqlalchemy import Index, String, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -16,8 +16,6 @@ class Customer(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """A customer or business that contacts AURA."""
 
     __tablename__ = "customers"
-    __table_args__ = (Index("ix_customers_email", "email"),)
-
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     email: Mapped[str] = mapped_column(String(320), nullable=False)
     phone: Mapped[str | None] = mapped_column(String(50))
@@ -28,3 +26,6 @@ class Customer(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
 
     requests: Mapped[list["Request"]] = relationship(back_populates="customer")
+
+
+Index("uq_customers_email_lower", func.lower(Customer.email), unique=True)

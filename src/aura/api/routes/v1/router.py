@@ -3,8 +3,10 @@
 from fastapi import APIRouter
 
 from aura import __version__
+from aura.api.routes.v1.customers import router as customers_router
 
 router = APIRouter(tags=["v1"])
+router.include_router(customers_router)
 
 
 @router.get("/", tags=["system"], summary="Get API service information")

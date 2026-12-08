@@ -107,7 +107,7 @@ A milestone is considered `DONE` when all its required tasks and deliverables ar
 |---|---|---|
 | TASK 21 | Implement FastAPI Application Structure | DONE |
 | TASK 22 | Implement Database Models and Migrations | DONE |
-| TASK 23 | Implement Customer Management | NOT STARTED |
+| TASK 23 | Implement Customer Management | DONE |
 | TASK 24 | Implement Request and Ticket Management | NOT STARTED |
 | TASK 25 | Implement Request Ingestion API | NOT STARTED |
 | TASK 26 | Implement Application Authentication and Authorization | NOT STARTED |
