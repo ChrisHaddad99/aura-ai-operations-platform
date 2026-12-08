@@ -9,7 +9,7 @@
 - `aura.main:create_app` builds the FastAPI application and mounts routers. `aura.main:app` is the ASGI entry point used by Docker and Uvicorn.
 - `aura.core.config.Settings` loads typed `AURA_` settings from the process environment and, for local development, the root `.env` file. `get_settings()` caches the process-wide settings instance.
 - `aura.api.router` assembles versioned API routers under `/api/v1`.
-- `aura.api.routes.health` exposes `/health` for process liveness. It does not report database readiness.
+- `aura.api.routes.health` exposes `/health` for process liveness and `/health/ready` for PostgreSQL readiness.
 - Feature routes delegate to application services as those modules are implemented; HTTP routes do not own business rules or persistence.
 
 ## Run locally
@@ -30,7 +30,7 @@ docker compose --env-file .env -f compose.yaml -f compose.dev.yaml up --build ap
 
 ## Boundaries for later tasks
 
-- Task 22 adds database sessions, migrations, and dependency health checks.
+- Database sessions, migrations, and PostgreSQL readiness checks are covered by the [database guide](database.md).
 - Task 26 adds authentication and authorization dependencies.
 - Task 27 adds centralized error handling and application logging.
 - Feature tasks add request/response schemas and routes beside their application services.

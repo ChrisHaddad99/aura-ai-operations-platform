@@ -72,10 +72,10 @@ Use the development override on Windows and Linux. Staging uses `compose.staging
 ## 4. Operations and Deferred Configuration
 
 - Compose restarts containers after process failure, but does not provide high availability. Database backup/recovery is handled separately.
-- The API health check calls `/health`, which reports process liveness only. Database readiness and dependency health are added with the database session layer and later operational monitoring.
+- `/health` reports API process liveness. The container health check calls `/health/ready`, which also confirms PostgreSQL accepts a simple query.
 - `docker/postgres/init/01-enable-pgvector.sql` enables the extension when PostgreSQL initializes a new data directory. Existing databases can enable it once with `CREATE EXTENSION IF NOT EXISTS vector;`.
 - The initialization script runs only when `aura_postgres_data` is empty. Restarting containers keeps the data; removing the volume deletes the local database.
-- Task 21 adds typed application settings; Task 22 adds database connection handling.
+- Task 21 adds typed application settings; Task 22 adds database models, sessions, and migrations.
 - Host reverse-proxy, staging deployment, and initial resource-limit guidance are defined in Task 19.
 - CI quality checks and a runtime image build are configured in Task 20; image publishing is not yet configured.
 

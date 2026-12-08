@@ -29,7 +29,7 @@ docker compose exec db psql -U "$AURA_DB_USER" -d "$AURA_DB_NAME" \
   -c "SELECT extversion FROM pg_extension WHERE extname = 'vector';"
 ```
 
-PostgreSQL runs entrypoint initialization scripts only for an empty data directory. For a database that already exists, enable pgvector once using `CREATE EXTENSION IF NOT EXISTS vector;`. Schema migrations and application database access are handled by later tasks.
+PostgreSQL runs entrypoint initialization scripts only for an empty data directory. For a database that already exists, enable pgvector once using `CREATE EXTENSION IF NOT EXISTS vector;`. See the [database models and migrations guide](database.md) for Alembic and application session setup.
 
 ## Data safety
 

@@ -6,7 +6,7 @@
 
 ## Configuration contract
 
-Compose reads the root `.env` file for variable interpolation. `.env.example` documents the variables used by the current stack; it contains placeholders only. The API and worker receive the `AURA_`-prefixed runtime settings, including PostgreSQL connection components. Task 21 adds typed application settings for the environment name and log level; the database session and connection lifecycle are implemented in Task 22.
+Compose reads the root `.env` file for variable interpolation. `.env.example` documents the variables used by the current stack; it contains placeholders only. The API and worker receive the `AURA_`-prefixed runtime settings, including PostgreSQL connection components. Tasks 21–22 add typed environment settings and PostgreSQL connection settings.
 
 | Variable | Required | Purpose |
 |---|---:|---|

@@ -71,7 +71,7 @@ These are starting caps, not capacity guarantees. Review memory pressure, CPU sa
 
 ## Application readiness
 
-The API entry point (`aura.main:app`) and its process liveness endpoint are available. The worker entry point (`aura.worker`) is added with the worker implementation. Database connectivity and dependency readiness are implemented with the database session layer in Task 22.
+The API entry point (`aura.main:app`), PostgreSQL session layer, and database readiness endpoint are available. The worker entry point (`aura.worker`) is added with the worker implementation.
 
 ---
 

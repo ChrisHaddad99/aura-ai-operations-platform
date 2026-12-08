@@ -40,8 +40,10 @@ aura-ai-operations-platform/
 │   └── workflows/
 │       └── ci.yml                 # TASK 20
 ├── alembic/
-│   ├── env.py
-│   └── versions/                  # Reviewed schema migrations
+│   ├── env.py                      # TASK 22 Alembic metadata/configuration
+│   ├── script.py.mako              # TASK 22 migration template
+│   └── versions/                   # Reviewed schema migrations
+│       └── 20261208_0001_initial_schema.py # TASK 22 initial schema
 ├── docs/
 │   ├── architecture/
 │   ├── development/               # Environment and contributor guides
@@ -81,7 +83,9 @@ aura-ai-operations-platform/
 │       │   ├── communications/
 │       │   └── integrations/      # Email, Calendly, n8n provider adapters
 │       ├── infrastructure/
-│       │   ├── database/           # SQLAlchemy, Psycopg, repositories
+│       │   ├── database/
+│       │   │   ├── models/         # TASK 22 SQLAlchemy ORM models
+│       │   │   └── session.py      # TASK 22 engine and session dependency
 │       │   ├── jobs/               # PostgreSQL outbox/worker implementation
 │       │   ├── storage/            # Persistent file-storage adapter
 │       │   └── observability/
@@ -140,7 +144,7 @@ Hold Jinja2 templates and static files for the same-origin dashboard selected in
 | Path | Purpose | Planned by |
 |---|---|---|
 | `pyproject.toml`, `uv.lock`, `.python-version` | Python project metadata, dependency groups, reproducible lock, selected interpreter | TASK 15 |
-| `alembic.ini`, `alembic/` | Database migration configuration and revisions | TASK 17 / TASK 22 |
+| `alembic.ini`, `alembic/` | Database migration configuration and reviewed revisions | TASK 22 |
 | `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.dev.yaml`, `compose.staging.yaml`, `docker/` | Application image, PostgreSQL/pgvector and app Compose services, environment overrides, initialization assets | TASKS 16–19 |
 | `.env.example` | Document required environment variable names and safe example values; never real secrets | TASK 18 |
 | `.github/workflows/ci.yml` | Automated formatting/lint, tests, and build checks | TASK 20 |
